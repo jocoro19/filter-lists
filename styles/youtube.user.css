@@ -2,7 +2,7 @@
 @name        JHS YouTube Fixes
 @namespace   https://github.com/jocoro19
 @author      JoCoRo19
-@version     1.27.34
+@version     1.27.35
 @description Various fixes for YouTube
 @license     CC0-1.0
 @homepageURL https://github.com/jocoro19/filter-lists
@@ -207,10 +207,7 @@ The ultimate logical consequence of "blocking = theft" is the criminalization of
     }
 
     /* Make font smaller for video titles and video information */
-    ytd-rich-item-renderer {
-        margin-bottom: 32px !important;
-    }
-    ytd-rich-grid-renderer {
+    :is(ytd-rich-grid-renderer, ytd-watch-next-secondary-results-renderer) {
         & .ytLockupMetadataViewModelTitle {
             font-size: 1.4rem !important;
             line-height: 2rem !important;
@@ -219,20 +216,23 @@ The ultimate logical consequence of "blocking = theft" is the criminalization of
             font-size: 1.2rem !important;
             line-height: 1.8rem !important;
         }
-        & .ytContentMetadataViewModelMetadataRow:first-child {
-            flex-wrap: wrap !important;
-            & > span:first-child {
-                max-width: calc(100% - 24px);
-                overflow:   clip;
-                text-overflow: ellipsis;
-            }
-            & > .ytContentMetadataViewModelDelimiter {
-                width: 100%;
-            }
-            & > .ytContentMetadataViewModelLeadingIcon ~ .ytContentMetadataViewModelDelimiter {
-                width: unset;
-            }
+    }
+    ytd-rich-grid-renderer .ytContentMetadataViewModelMetadataRow:first-child {
+        flex-wrap: wrap !important;
+        & > span:first-child {
+            max-width: calc(100% - 24px);
+            overflow:   clip;
+            text-overflow: ellipsis;
         }
+        & > .ytContentMetadataViewModelDelimiter {
+            width: 100%;
+        }
+        & > .ytContentMetadataViewModelLeadingIcon ~ .ytContentMetadataViewModelDelimiter {
+            width: unset;
+        }
+    }
+    ytd-rich-item-renderer {
+        margin-bottom: 32px !important;
     }
 
     /* Improve layout of video description */
