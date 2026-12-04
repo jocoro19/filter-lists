@@ -2,7 +2,7 @@
 @name        JHS YouTube Fixes
 @namespace   https://github.com/jocoro19
 @author      JoCoRo19
-@version     1.27.35
+@version     1.27.36
 @description Various fixes for YouTube
 @license     CC0-1.0
 @homepageURL https://github.com/jocoro19/filter-lists
@@ -94,11 +94,11 @@ The ultimate logical consequence of "blocking = theft" is the criminalization of
     #page-header yt-dynamic-text-view-model .yt-core-attributed-string--inline-flex-mod {
         height: unset !important;
     }
-    #page-header yt-content-metadata-view-model > div:nth-of-type(1) :is(.yt-content-metadata-view-model__delimiter, .ytContentMetadataViewModelDelimiter) {
+    yt-page-header-portal {
         display: none !important;
-        & + span {
-            display: none !important;
-        }
+    }
+    ytd-tabbed-page-header #tabs-divider {
+        display: block !important;
     }
     yt-description-preview-view-model {
         position: absolute !important;
