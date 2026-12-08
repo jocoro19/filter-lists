@@ -2,7 +2,7 @@
 @name        JHS YouTube Fixes
 @namespace   https://github.com/jocoro19
 @author      JoCoRo19
-@version     1.27.36
+@version     1.27.37
 @description Various fixes for YouTube
 @license     CC0-1.0
 @homepageURL https://github.com/jocoro19/filter-lists
@@ -265,6 +265,9 @@ The ultimate logical consequence of "blocking = theft" is the criminalization of
     }
     ytd-watch-metadata #teaser-carousel {
         display: none !important;
+    }
+    ytd-watch-metadata #title > h1 {
+        font-family: "Roboto",sans-serif !important;
     }
 
     /* Add padding to comments */
